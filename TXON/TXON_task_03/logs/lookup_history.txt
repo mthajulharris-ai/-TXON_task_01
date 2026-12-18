@@ -1,0 +1,4 @@
+[2026-12-18 18:10:34 India Standard Time] WEATHER SUCCESS | city=Udhagamandalam, country=India | temperature=14.5 C | humidity=66%
+[2026-12-18 18:11:36 India Standard Time] CURRENCY SUCCESS | 5000.00 USD to INR | rate=92.17 | result=460850.00 INR | date=2026-12-18
+[2026-12-18 18:15:22 India Standard Time] WEATHER FAILED | city=InvalidCity123 | reason=city not found
+[2026-12-18 18:15:42 India Standard Time] CURRENCY FAILED | USD to XXX | reason=HTTP error: 422 Client Error: Unprocessable Entity for url: https://api.frankfurter.dev/v2/rate/USD/XXX
