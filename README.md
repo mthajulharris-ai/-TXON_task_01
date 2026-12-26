@@ -46,11 +46,30 @@ A Python application that retrieves weather information and currency exchange ra
 
 **Technologies:** Python, Requests, REST APIs, JSON
 
+### Week 04 – Simple Web-Based Task Manager Application
+
+**Folder:** `TXON_task_04`
+
+A web-based task management application developed using Flask and SQLite to help users organize and manage their daily activities efficiently.
+
+**Features:**
+- Add new tasks
+- Mark tasks as completed or pending
+- Delete tasks
+- Dashboard displaying total, pending, and completed tasks
+- SQLite database integration for persistent data storage
+- User-friendly and responsive web interface
+
+**Technologies:** Python, Flask, SQLite, HTML5, CSS3
+
 ## Technologies Used
 
 - Python 3
+- Flask
+- SQLite
 - Requests
 - REST APIs
+- HTML5 and CSS3
 - JSON
 - CSV
 - Git and GitHub
@@ -73,6 +92,15 @@ TXON/
 │   ├── requirements.txt
 │   └── logs/
 │
+├── TXON_task_04/
+│   ├── app.py
+│   ├── database.py
+│   ├── requirements.txt
+│   ├── templates/
+│   │   └── index.html
+│   └── static/
+│       └── style.css
+│
 ├── .gitignore
 └── README.md
 ```
@@ -85,4 +113,4 @@ Python Development Intern – TXON
 
 ---
 
-This repository represents my learning journey and practical experience in Python development.
+This repository represents my learning journey and practical experience in Python development, from basic programming concepts to API integration and web application development.
