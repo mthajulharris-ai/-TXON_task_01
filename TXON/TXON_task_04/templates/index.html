@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Task Manager</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">TaskFlow</div>
+            <p class="subtitle">Organize your day. Get things done.</p>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>{{ total_tasks }}</h3>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ pending_tasks }}</h3>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ completed_tasks }}</h3>
+                <p>Completed</p>
+            </div>
+
+        </section>
+
+        <section class="task-section">
+
+            <h2>My Tasks</h2>
+
+            <form action="{{ url_for('add_task') }}"
+                  method="POST"
+                  class="add-form">
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="What do you need to do?"
+                    maxlength="200"
+                    required
+                >
+
+                <button type="submit">+ Add Task</button>
+
+            </form>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="task-list">
+
+                {% if tasks %}
+
+                    {% for task in tasks %}
+
+                        <div class="task-item">
+
+                            <form action="{{ url_for('toggle_task', task_id=task.id) }}"
+                                  method="POST">
+
+                                <button type="submit"
+                                        class="status-button"
+                                        title="Change task status">
+
+                                    {% if task.completed %}
+                                        ✓
+                                    {% else %}
+                                        ○
+                                    {% endif %}
+
+                                </button>
+
+                            </form>
+
+                            <span class="task-title
+                                {% if task.completed %}completed{% endif %}">
+
+                                {{ task.title }}
+
+                            </span>
+
+                            <form action="{{ url_for('delete_task', task_id=task.id) }}"
+                                  method="POST">
+
+                                <button type="submit"
+                                        class="delete-button"
+                                        title="Delete task"
+                                        onclick="return confirm('Are you sure you want to delete this task?')">
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <h3>No tasks yet!</h3>
+                        <p>Add your first task to get started.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>TaskFlow – Simple Task Management App</p>
+            <p>Built with Python, Flask and SQLite</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
